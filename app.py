@@ -13,25 +13,6 @@ app = Flask(__name__)
 FPS = 30.0  
 frame_time = 1.0 / FPS
 
-def record_screen():
-    global output, recording
-    with mss.mss() as sct:
-        monitor = {"top": 0, "left": 0, "width": width, "height": height}
-        last_time = time.time()
-        while recording:
-            start = time.time()
-            img = np.array(sct.grab(monitor))
-            frame = cv2.cvtColor(img, cv2.COLOR_BGRA2BGR)
-            output.write(frame)
-            
-            elapsed = time.time() - start
-            sleep_time = frame_time - elapsed
-            if sleep_time > 0:
-                time.sleep(sleep_time)
-            
-            last_time = time.time()
-
-
 user32 = ctypes.windll.user32
 user32.SetProcessDPIAware() 
 width = user32.GetSystemMetrics(0)
@@ -43,16 +24,23 @@ f = cv2.VideoWriter_fourcc(*"mp4v")
 output = None
 recording = False
 
-
 def record_screen():
     global output, recording
     with mss.mss() as sct:
         monitor = {"top": 0, "left": 0, "width": width, "height": height}
         while recording:
+            start_time = time.time()
             img = np.array(sct.grab(monitor))
             frame = cv2.cvtColor(img, cv2.COLOR_BGRA2BGR)
             output.write(frame)
+            
+            elapsed = time.time() - start_time
+            sleep_time = frame_time - elapsed
+            if sleep_time > 0:
+                time.sleep(sleep_time)
+            
     output.release()
+
 
 @app.route("/")
 def index():
@@ -63,7 +51,7 @@ def start_recording():
     global output, recording
     if recording:
         return "Already recording"
-    output = cv2.VideoWriter("test.mp4", f, 30.0, dim)
+    output = cv2.VideoWriter("test.mp4", f, FPS, dim)
     recording = True
     threading.Thread(target=record_screen).start()
     return "Recording started"

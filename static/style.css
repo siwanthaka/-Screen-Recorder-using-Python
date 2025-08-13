@@ -1,48 +1,79 @@
+/* Base body style */
 body {
-    font-family: Arial, sans-serif;
-    background-color: #1e1e1e;
-    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:#000000;
+    color: #f0f0f0;
     text-align: center;
-    margin-top: 50px;
+    margin: 0;
+    padding-top: 50px;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    transition: background 0.5s ease;
 }
 
+/* Container style */
 .container {
-    background: #2e2e2e;
-    padding: 30px;
-    border-radius: 10px;
-    width: 300px;
+    background: rgba(40, 40, 40, 0.85);
+    padding: 40px 30px;
+    border-radius: 20px;
+    width: 350px;
     margin: auto;
-    box-shadow: 0px 0px 10px rgba(0,0,0,0.5);
+    box-shadow: 0 15px 25px rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    animation: fadeIn 1s ease forwards;
 }
 
+/* Button styles */
 button {
-    padding: 10px 20px;
-    margin: 10px;
+    padding: 12px 25px;
+    margin: 12px;
     font-size: 16px;
     border: none;
-    border-radius: 5px;
+    border-radius: 50px;
     cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
 }
 
 #startBtn {
-    background-color: #28a745;
-    color: white;
+    background: linear-gradient(45deg, #28a745, #71dd8a);
+    color: #fff;
 }
 
 #startBtn:hover {
-    background-color: #218838;
+    transform: scale(1.1) rotate(-2deg);
+    box-shadow: 0 8px 20px rgba(40, 200, 70, 0.5);
 }
 
 #stopBtn {
-    background-color: #dc3545;
-    color: white;
+    background: linear-gradient(45deg, #dc3545, #ff6b6b);
+    color: #fff;
 }
 
 #stopBtn:hover {
-    background-color: #c82333;
+    transform: scale(1.1) rotate(2deg);
+    box-shadow: 0 8px 20px rgba(220, 50, 70, 0.5);
 }
 
+/* Status text */
 #status {
-    margin-top: 15px;
-    font-weight: bold;
+    margin-top: 20px;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 1px;
+    color: #fffffe;
+    text-shadow: 1px 1px 5px rgba(255,255,0,0.6);
 }
+
+/* Animations */
+@keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(-20px);}
+    100% { opacity: 1; transform: translateY(0);}
+}
+
+
+
+
